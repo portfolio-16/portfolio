@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Khadafi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1f3d;--navy-mid:#1a3460;--blue:#1a3c8f;--blue-mid:#2a57b8;--blue-light:#e8f0fb;--white:#fff;--gray:#6b7280;--light:#f5f7fc;--gdark:#1a3d2b;--gmid:#2d6a4f;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--navy);overflow-x:hidden;}
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(15,31,61,.97);backdrop-filter:blur(10px);padding:12px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(26,60,143,.4);}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:17px;color:#7aabff;}
+.nav-links{display:flex;gap:20px;}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:12px;font-weight:500;}
+.nav-links a:hover{color:#7aabff;}
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#0a1628,var(--navy),#0f2050);display:flex;align-items:center;padding:100px 60px 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(26,60,143,.25),transparent 70%);pointer-events:none;}
+.hero-content{max-width:680px;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(26,60,143,.25);border:1px solid rgba(91,145,255,.45);color:#7aabff;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(40px,6vw,66px);color:#fff;line-height:1.1;margin-bottom:20px;}
+.hero h1 em{color:#7aabff;font-style:italic;}
+.hero-desc{font-size:15px;line-height:1.7;color:rgba(255,255,255,.65);max-width:520px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-p{background:var(--blue);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px;}
+.btn-s{background:transparent;color:rgba(255,255,255,.8);padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:500;font-size:13px;border:1px solid rgba(255,255,255,.25);}
+.hero-stats{display:flex;gap:36px;margin-top:50px;padding-top:36px;border-top:1px solid rgba(255,255,255,.1);}
+.sn{font-family:'DM Serif Display',serif;font-size:34px;color:#7aabff;display:block;}
+.sl{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.5px;margin-top:2px;}
+/* SECTIONS */
+section{padding:80px 60px;}
+.stag{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:8px;}
+.stitle{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,42px);color:var(--navy);line-height:1.15;margin-bottom:44px;}
+.stitle em{color:var(--blue);font-style:italic;}
+/* ABOUT */
+.about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.about-text p{font-size:14.5px;line-height:1.8;color:#374151;margin-bottom:14px;}
+.about-cards{display:flex;flex-direction:column;gap:12px;}
+.acard{background:var(--light);border-radius:12px;padding:18px 20px;border-left:3px solid var(--blue);display:flex;gap:12px;}
+.acard-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.acard h4{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.acard p{font-size:11.5px;color:var(--gray);line-height:1.5;}
+/* EXPERIENCE */
+.exp{background:var(--light);}
+.tl{position:relative;}
+.tl::before{content:'';position:absolute;left:18px;top:6px;bottom:6px;width:2px;background:linear-gradient(to bottom,var(--blue),rgba(26,60,143,.1));}
+.ti{display:flex;gap:28px;margin-bottom:30px;}
+.tdot{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:var(--navy);border:2.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:14px;z-index:1;margin-top:2px;}
+.tbody{background:#fff;border-radius:14px;padding:20px 24px;flex:1;border:1px solid rgba(0,0,0,.07);}
+.th{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:3px;}
+.tc{font-weight:700;font-size:14px;color:var(--navy);}
+.tdate{font-size:10.5px;color:var(--blue);font-weight:600;background:var(--blue-light);padding:3px 9px;border-radius:100px;white-space:nowrap;}
+.trole{font-size:12.5px;color:var(--blue);margin-bottom:10px;font-weight:500;}
+.tbody ul{padding-left:15px;}
+.tbody ul li{font-size:12.5px;color:#374151;margin-bottom:4px;line-height:1.5;}
+/* PROJECTS */
+.projects{background:#fff;}
+.pgroup{margin-bottom:44px;}
+.glabel{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:20px;}
+.glabel.bc{background:rgba(15,31,61,.08);color:var(--navy);}
+.glabel.qp{background:rgba(45,106,79,.1);color:var(--gmid);}
+.glabel.bn{background:var(--blue-light);color:var(--blue);}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+.pcard{border:1px solid #dde4f5;border-radius:16px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.pcard:hover{box-shadow:0 8px 28px rgba(26,60,143,.15);transform:translateY(-3px);border-color:var(--blue);}
+.pcard-top{padding:22px 20px 16px;position:relative;}
+.pcard-top.nv{background:linear-gradient(135deg,var(--navy),var(--navy-mid));}
+.pcard-top.ga{background:linear-gradient(135deg,var(--gdark),var(--gmid));}
+.pcard-top.bn{background:linear-gradient(135deg,var(--blue),var(--blue-mid));}
+.pnum{font-family:'DM Serif Display',serif;font-size:42px;color:rgba(255,255,255,.15);position:absolute;top:8px;right:14px;line-height:1;}
+.pico{font-size:26px;margin-bottom:8px;}
+.ptyp{font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#b8d0ff;margin-bottom:4px;}
+.ptit{font-family:'DM Serif Display',serif;font-size:15px;color:#fff;line-height:1.3;}
+.pcard-body{padding:14px 20px 18px;background:#fff;}
+.pdesc{font-size:12px;color:#374151;line-height:1.6;margin-bottom:10px;}
+.phi{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.phi-i{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#374151;}
+.phi-d{width:5px;height:5px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:4px;}
+.ptags{display:flex;flex-wrap:wrap;gap:4px;}
+.ptag{font-size:10px;padding:3px 8px;border-radius:100px;font-weight:500;}
+.ptag.nv{background:rgba(15,31,61,.07);color:var(--navy);}
+.ptag.ga{background:rgba(45,106,79,.1);color:var(--gmid);}
+.ptag.bn{background:var(--blue-light);color:var(--blue);}
+/* SKILLS */
+.skills{background:var(--navy);}
+.skills .stag{color:#7aabff;}
+.skills .stitle{color:#fff;}
+.skills .stitle em{color:#7aabff;}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;}
+.skcard{background:rgba(255,255,255,.05);border:1px solid rgba(26,60,143,.4);border-radius:14px;padding:22px;}
+.skcard:hover{background:rgba(26,60,143,.2);border-color:#7aabff;}
+.skcard-icon{font-size:24px;margin-bottom:10px;}
+.skcard h4{font-size:12px;font-weight:600;color:#7aabff;margin-bottom:8px;text-transform:uppercase;}
+.sktags{display:flex;flex-wrap:wrap;gap:5px;}
+.sktag{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:10.5px;padding:3px 9px;border-radius:100px;}
+/* CERTS */
+.certs{background:var(--light);}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px;}
+.ccard{border:1px solid #dde4f5;border-radius:14px;padding:18px;position:relative;overflow:hidden;background:#fff;transition:all .2s;}
+.ccard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--navy),var(--blue));}
+.ccard:hover{border-color:var(--blue);box-shadow:0 4px 18px rgba(26,60,143,.12);}
+.cbadge{font-size:20px;margin-bottom:7px;}
+.cname{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:3px;line-height:1.4;}
+.ciss{font-size:10px;color:var(--gray);margin-bottom:5px;}
+.cdate{font-size:10px;color:var(--blue);font-weight:600;}
+/* CONTACT */
+.contact{background:linear-gradient(135deg,#0a1628,var(--navy));text-align:center;padding:80px 60px;}
+.contact .stag{color:#7aabff;}
+.contact .stitle{color:#fff;}
+.contact .stitle em{color:#7aabff;}
+.ct-desc{font-size:14px;color:rgba(255,255,255,.6);max-width:460px;margin:0 auto 36px;line-height:1.7;}
+.ct-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.clink{display:inline-flex;align-items:center;gap:7px;background:rgba(26,60,143,.2);border:1px solid rgba(26,60,143,.5);color:rgba(255,255,255,.8);padding:11px 20px;border-radius:10px;text-decoration:none;font-size:12.5px;font-weight:500;}
+.clink:hover{background:rgba(26,60,143,.4);border-color:#7aabff;color:#7aabff;}
+footer{background:rgba(0,0,0,.3);padding:18px 60px;text-align:center;}
+footer p{font-size:11px;color:rgba(255,255,255,.3);}
+/* MODAL */
+.moverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.moverlay.open{display:flex;}
+.mbox{background:#fff;border-radius:20px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;position:relative;}
+.mhead{padding:24px 28px 20px;border-radius:20px 20px 0 0;}
+.mhead.nv{background:linear-gradient(135deg,var(--navy),var(--navy-mid));}
+.mhead.ga{background:linear-gradient(135deg,var(--gdark),var(--gmid));}
+.mhead.bn{background:linear-gradient(135deg,var(--blue),var(--blue-mid));}
+.mtype{font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#b8d0ff;margin-bottom:4px;}
+.mtitle{font-family:'DM Serif Display',serif;font-size:19px;color:#fff;line-height:1.3;}
+.mclose{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.mbody{padding:22px 28px 26px;}
+.msec{margin-bottom:16px;}
+.msec h4{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:7px;}
+.msec p,.msec li{font-size:12.5px;color:#374151;line-height:1.7;}
+.msec ul{padding-left:14px;}
+.msec li{margin-bottom:4px;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+.chip{background:var(--blue-light);border:1px solid #c5d5f5;border-radius:7px;padding:5px 11px;font-size:10.5px;color:var(--navy);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">M. Khadafi</div>
+  <div class="nav-links">
+    <a href="#about">About</a><a href="#experience">Experience</a>
+    <a href="#projects">Projects</a><a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">⚡ Open to Work</div>
+    <h1>Muhammad<br><em>Khadafi</em></h1>
+    <p class="hero-desc">HR & GA professional who gets things done — from drafting employment contracts and managing BPJS compliance, to keeping office operations running smoothly. BNSP-certified, detail-oriented, and ready to contribute from day one.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p">Get in Touch →</a>
+      <a href="#projects" class="btn-s">See My Work</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="sn">2+</span><span class="sl">Years in HR & Admin</span></div>
+      <div><span class="sn">3</span><span class="sl">Certifications</span></div>
+      <div><span class="sn">8</span><span class="sl">Work Samples</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="stag">About Me</div>
+  <div class="stitle">Practical, <em>certified</em>,<br>and ready to grow</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm an HR & GA professional with 2+ years of experience handling the day-to-day work that keeps a workforce running — attendance records, employment contracts, procurement, and compliance. I don't just know the theory; I've done the paperwork, tracked the deadlines, and coordinated the teams.</p>
+      <p>I hold a BNSP national certification in HR Management, with additional qualifications in General Affairs (QPGA), HRIS, and BPJS/Edabu compliance. My work samples cover job analysis, payroll administration, HR policy drafting, and KPI design.</p>
+      <p>Currently pursuing a Management degree at Universitas Siber Asia. Looking for a focused HR, GA, Admin, or Procurement role where I can contribute and keep building.</p>
+    </div>
+    <div class="about-cards">
+      <div class="acard"><div class="acard-icon">📋</div><div><h4>HR Administration</h4><p>Employment contracts (PKWT/PKWTT), attendance, payroll support, onboarding, and employee data management.</p></div></div>
+      <div class="acard"><div class="acard-icon">🏢</div><div><h4>General Affairs</h4><p>Office operations, asset management, vendor coordination, procurement, and facility administration.</p></div></div>
+      <div class="acard"><div class="acard-icon">🛡️</div><div><h4>Compliance</h4><p>BPJS/Edabu, OSH (K3), payroll compliance, and HR policy implementation aligned with Indonesian labor regulations.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp" id="experience">
+  <div class="stag">Work History</div>
+  <div class="stitle">Professional <em>Experience</em></div>
+  <div class="tl">
+    <div class="ti"><div class="tdot">🏟</div><div class="tbody">
+      <div class="th"><span class="tc">PT Global Arena Sejahtera (LOKET.com)</span><span class="tdate">Jun 2025 – Present</span></div>
+      <div class="trole">Flow Control Coordinator · Event Operations</div>
+      <ul><li>Managed crowd and guest flow for large-scale events; coordinated with operations teams on safety and emergency response procedures.</li></ul>
+    </div></div>
+    <div class="ti"><div class="tdot">📁</div><div class="tbody">
+      <div class="th"><span class="tc">PT Jaya Mandala Putra</span><span class="tdate">Feb 2022 – Jul 2024</span></div>
+      <div class="trole">Administrative & HR Staff</div>
+      <ul>
+        <li>Managed end-to-end employment contract documentation (PKWT/PKWTT) — drafting, filing, archiving, and monitoring renewal deadlines.</li>
+        <li>Maintained attendance and operational reports for 13 staff to support payroll reconciliation and workforce tracking.</li>
+        <li>Coordinated office procurement and vendor management; assisted in onboarding and employee data administration.</li>
+      </ul>
+    </div></div>
+    <div class="ti"><div class="tdot">🏗</div><div class="tbody">
+      <div class="th"><span class="tc">PT ISS Indonesia</span><span class="tdate">Oct 2019 – Oct 2021</span></div>
+      <div class="trole">Gondola Operator Supervisor</div>
+      <ul>
+        <li>Promoted to Supervisor for exemplary performance; led a team of 6–8 operators across scheduling, delegation, and performance monitoring.</li>
+        <li>Conducted daily OSH (K3) safety inspections and briefings, maintaining a zero-incident record throughout tenure.</li>
+      </ul>
+    </div></div>
+    <div class="ti"><div class="tdot">🛒</div><div class="tbody">
+      <div class="th"><span class="tc">PT Primafood International</span><span class="tdate">Dec 2017 – Dec 2018</span></div>
+      <div class="trole">Cashier & Store Operations</div>
+      <ul><li>Revitalized an underperforming outlet into a top-performing store within 6 months through targeted promotions and tighter inventory control.</li></ul>
+    </div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="stag">Work Samples</div>
+  <div class="stitle">Projects & <em>Deliverables</em></div>
+
+  <!-- BNSP -->
+  <div class="pgroup">
+    <div class="glabel bn">🏅 BNSP HR Certification · Simulated Case Study · 2025</div>
+    <div class="pgrid">
+      <div class="pcard" onclick="openModal('m1')">
+        <div class="pcard-top bn"><div class="pnum">01</div><div class="pico">🔍</div>
+          <div class="ptyp">Job Analysis & Documentation</div>
+          <div class="ptit">Building a Job Description System from Scratch</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">Conducted a full position analysis for a simulated company — from data gathering through to a signed, approved job description and process SOP. <em style="color:#6b7280;font-size:11px;">Developed as part of BNSP HR Management certification practical assessment.</em></p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>Mapped org structure and all HR roles</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Completed 13-question Position Analysis Questionnaire</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Produced 4-page job description with 9 tasks and KPIs</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Drafted 6-step SOP approved up to Director level</span></div>
+          </div>
+          <div class="ptags"><span class="ptag bn">Job Analysis</span><span class="ptag bn">Job Description</span><span class="ptag bn">SOP</span></div>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="openModal('m2')">
+        <div class="pcard-top bn"><div class="pnum">02</div><div class="pico">🛡️</div>
+          <div class="ptyp">Social Security Administration</div>
+          <div class="ptit">End-to-End BPJS Enrollment & Compliance</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">Handled the complete BPJS enrollment process for a simulated company — from registration to contribution calculation, SOP documentation, and digital membership card issuance. <em style="color:#6b7280;font-size:11px;">Developed as part of BNSP HR Management certification practical assessment.</em></p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>Completed employer and employee registration forms</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Calculated JKK, JKM, JHT, and JP contributions for 4 staff</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Drafted SOP: enrollment, monthly payment deadline, claims process</span></div>
+          </div>
+          <div class="ptags"><span class="ptag bn">BPJS/Edabu</span><span class="ptag bn">Compliance</span><span class="ptag bn">SOP</span></div>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="openModal('m3')">
+        <div class="pcard-top bn"><div class="pnum">03</div><div class="pico">💼</div>
+          <div class="ptyp">Payroll Administration</div>
+          <div class="ptit">Designing a Compliant Payroll System</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">Designed and documented a complete payroll framework — covering salary structure, a step-by-step payroll process, and tax and social security compliance. <em style="color:#6b7280;font-size:11px;">Developed as part of BNSP HR Management certification practical assessment.</em></p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>Developed a 6-level salary scale aligned with PP No. 51/2023</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>9-step payroll SOP ensuring accuracy from attendance to payslip distribution</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>BPJS & PPh 21 deductions applied with 100% accuracy standard</span></div>
+          </div>
+          <div class="ptags"><span class="ptag bn">Payroll Process</span><span class="ptag bn">Tax Compliance</span><span class="ptag bn">BPJS</span><span class="ptag bn">SOP</span></div>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="openModal('m4')">
+        <div class="pcard-top bn"><div class="pnum">04</div><div class="pico">📖</div>
+          <div class="ptyp">HR Policy Implementation</div>
+          <div class="ptit">Drafting the Company Employment Regulation</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">Drafted a complete Peraturan Perusahaan — a formal employment regulation covering the employee lifecycle from hiring to termination. <em style="color:#6b7280;font-size:11px;">Developed as part of BNSP HR Management certification practical assessment.</em></p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>7 chapters, 15 articles covering employment, rights, payroll, and discipline</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Includes PKWT/PKWTT, leave policy, THR, and termination terms</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Officially signed and ratified by the Director</span></div>
+          </div>
+          <div class="ptags"><span class="ptag bn">HR Policy</span><span class="ptag bn">Labor Law</span><span class="ptag bn">PKWT/PKWTT</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QPGA -->
+  <div class="pgroup">
+    <div class="glabel qp">🏢 General Affairs Certification · Simulated Case Study · 2025</div>
+    <div class="pgrid">
+      <div class="pcard" onclick="openModal('m5')">
+        <div class="pcard-top ga"><div class="pnum">05</div><div class="pico">📊</div>
+          <div class="ptyp">GA Performance & Operations</div>
+          <div class="ptit">KPI Design & Company GA Audit</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">Designed a KPI system for a GA Officer role and conducted a full operational audit of a simulated company's GA function — identifying gaps and recommending improvements across 10 areas. <em style="color:#6b7280;font-size:11px;">Developed as part of the QPGA (General Affairs) certification practical assessment.</em></p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>6 KPI indicators with monthly monitoring and scoring</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>22 complaints tracked via SLA system</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>10 operational gaps identified with concrete recommendations</span></div>
+          </div>
+          <div class="ptags"><span class="ptag ga">KPI Design</span><span class="ptag ga">Facility Mgmt</span><span class="ptag ga">SLA</span><span class="ptag ga">5S</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOTCAMP -->
+  <div class="pgroup">
+    <div class="glabel bc">🚀 HR Professional Development · 2025</div>
+    <div class="pgrid">
+      <div class="pcard" onclick="openModal('m6')">
+        <div class="pcard-top nv"><div class="pnum">06</div><div class="pico">🧠</div>
+          <div class="ptyp">Workforce Analysis</div>
+          <div class="ptit">Gen Z and the Shifting HR Landscape in Indonesia</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">An analysis of five structural HR challenges arising from Gen Z's entry into the workforce — with strategic responses and a real industry case study.</p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>5 pressure points: retention, digital tools, wellness, hybrid work, DEI</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Referenced GoTo post-merger turnover as a real-world case</span></div>
+          </div>
+          <div class="ptags"><span class="ptag nv">HR Strategy</span><span class="ptag nv">Workforce Trends</span><span class="ptag nv">Analysis</span></div>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="openModal('m7')">
+        <div class="pcard-top nv"><div class="pnum">07</div><div class="pico">📊</div>
+          <div class="ptyp">Retention Program Design</div>
+          <div class="ptit">A 6-Month Retention Program for Gen Z Employees</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">A structured retention program with 9 pillars, monthly implementation roadmap, and KPI framework to track impact.</p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>9 pillars: flexible work, career dev, wellness, DEI, engagement, and more</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>Full Jan–Jun timeline with milestones and measurement KPIs</span></div>
+          </div>
+          <div class="ptags"><span class="ptag nv">Retention</span><span class="ptag nv">Program Design</span><span class="ptag nv">Engagement</span></div>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="openModal('m8')">
+        <div class="pcard-top nv"><div class="pnum">08</div><div class="pico">📝</div>
+          <div class="ptyp">Job Description Design</div>
+          <div class="ptit">C&B Staff Role for a Fintech Company</div></div>
+        <div class="pcard-body">
+          <p class="pdesc">A detailed, industry-specific job description for a C&B Staff at a fintech company — with compliance requirements and measurable KPIs built in.</p>
+          <div class="phi">
+            <div class="phi-i"><div class="phi-d"></div><span>4 responsibilities: payroll, benchmarking, compliance, welfare</span></div>
+            <div class="phi-i"><div class="phi-d"></div><span>KPIs: 100% payroll accuracy, on-time submissions, wellness targets</span></div>
+          </div>
+          <div class="ptags"><span class="ptag nv">Job Description</span><span class="ptag nv">C&B</span><span class="ptag nv">Fintech</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="stag">Competencies</div>
+  <div class="stitle">Core <em>Skills</em></div>
+  <div class="sk-grid">
+    <div class="skcard"><div class="skcard-icon">👥</div><h4>HR Expertise</h4><div class="sktags"><span class="sktag">Recruitment</span><span class="sktag">Onboarding</span><span class="sktag">Payroll Admin</span><span class="sktag">BPJS/Edabu</span><span class="sktag">HRIS</span><span class="sktag">PKWT/PKWTT</span><span class="sktag">KPI & OKR</span></div></div>
+    <div class="skcard"><div class="skcard-icon">🏢</div><h4>General Affairs</h4><div class="sktags"><span class="sktag">Office Admin</span><span class="sktag">Asset Mgmt</span><span class="sktag">Procurement</span><span class="sktag">Vendor Supervision</span><span class="sktag">Facility Mgmt</span><span class="sktag">5S</span></div></div>
+    <div class="skcard"><div class="skcard-icon">💻</div><h4>Tools</h4><div class="sktags"><span class="sktag">MS Excel</span><span class="sktag">MS Word</span><span class="sktag">PowerPoint</span><span class="sktag">Google Workspace</span><span class="sktag">HRIS Systems</span></div></div>
+    <div class="skcard"><div class="skcard-icon">🌐</div><h4>Languages</h4><div class="sktags"><span class="sktag">Indonesian — Native</span><span class="sktag">English — Intermediate</span><span class="sktag">Mandarin — Basic</span></div></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certifications">
+  <div class="stag">Credentials</div>
+  <div class="stitle">Certification & <em>Training</em></div>
+
+  <!-- Certifications -->
+  <div style="margin-bottom:10px;">
+    <div style="font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+      <span style="display:inline-block;width:3px;height:16px;background:var(--blue);border-radius:2px;"></span>
+      Certifications (3)
+    </div>
+    <div class="cg">
+      <div class="ccard">
+        <div class="cbadge">🏅</div>
+        <div class="cname">HR Management — BNSP National Competency</div>
+        <div class="ciss">LSP MSDM Unggul Indonesia / BNSP</div>
+        <div class="cdate">May 2025 · No. 78300 4416 0 0007071 2025 · Valid 3 Years</div>
+      </div>
+      <div class="ccard">
+        <div class="cbadge">⚙️</div>
+        <div class="cname">Gondola Operator License (OSH/K3)</div>
+        <div class="ciss">Ministry of Manpower RI</div>
+        <div class="cdate">Dec 2019 · No. 11596-OPK3-G/PAA/XII/2019</div>
+      </div>
+      <div class="ccard">
+        <div class="cbadge">🔧</div>
+        <div class="cname">Scaffolder License (OSH/K3)</div>
+        <div class="ciss">Ministry of Manpower RI</div>
+        <div class="cdate">Mar 2021 · No. 5/1116/AS.02.01/III/2021</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Professional Training -->
+  <div style="margin-top:36px;">
+    <div style="font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+      <span style="display:inline-block;width:3px;height:16px;background:var(--blue);border-radius:2px;"></span>
+      Professional Training (5)
+    </div>
+    <div class="cg">
+      <div class="ccard"><div class="cbadge">🎖</div><div class="cname">Qualified Professional in General Affair (QPGA)</div><div class="ciss">IEEEL Institute</div><div class="cdate">April 2025 · No. QPGA-006042025</div></div>
+      <div class="ccard"><div class="cbadge">🚀</div><div class="cname">HR Bootcamp — Career Excellence Program</div><div class="ciss">PT Sinergi Insan Andalan (Eduwork)</div><div class="cdate">Mar–Apr 2025 · Cert ID: 140708</div></div>
+      <div class="ccard"><div class="cbadge">💾</div><div class="cname">HRIS: Human Resources Information System</div><div class="ciss">Quantum HR Indonesia</div><div class="cdate">May 2025 · No. 151/SRT/QHR/V/2025</div></div>
+      <div class="ccard"><div class="cbadge">📜</div><div class="cname">HR Staff Training — SKKNI No. 149/2020</div><div class="ciss">Sarana Mitra Kompeten</div><div class="cdate">March 2025 · No. 558/SMK/III/2025</div></div>
+      <div class="ccard"><div class="cbadge">🗂</div><div class="cname">Office Administration Skills Training</div><div class="ciss">Quantum HR Indonesia</div><div class="cdate">March 2025 · No. 133/SRT/QHR/III/2025</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="stag">Get in Touch</div>
+  <div class="stitle">Let's <em>Connect</em></div>
+  <p class="ct-desc">Open to opportunities in HR, General Affairs, Admin, or Procurement. Feel free to reach out directly.</p>
+  <div class="ct-links">
+    <a href="mailto:muhammadkhadapi16@gmail.com" class="clink">✉ muhammadkhadapi16@gmail.com</a>
+    <a href="tel:+6285714320974" class="clink">📞 +62 857-1432-0974</a>
+    <a href="https://www.linkedin.com/in/Muhammad-Khadafi1609" target="_blank" class="clink">🔗 LinkedIn Profile</a>
+  </div>
+</section>
+<footer><p>© 2025 Muhammad Khadafi · Jagakarsa, South Jakarta</p></footer>
+
+<!-- MODALS -->
+<div class="moverlay" id="m1" onclick="cm(event,'m1')"><div class="mbox">
+  <div class="mhead bn"><button class="mclose" onclick="document.getElementById('m1').classList.remove('open')">✕</button>
+  <div class="mtype">Job Analysis · BNSP Certification Assessment</div><div class="mtitle">Building a Job Description System from Scratch</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>Context</h4><p>Developed as part of the BNSP HR Management certification practical assessment, using a simulated company environment to demonstrate competency.</p></div>
+    <div class="msec"><h4>Deliverables</h4><div class="chips"><div class="chip">🏢 Company Org Chart</div><div class="chip">📝 Position Analysis Questionnaire</div><div class="chip">📄 Job Description (4 pages)</div><div class="chip">📑 SOP for Job Analysis</div></div></div>
+    <div class="msec"><h4>Job Description Scope</h4><ul><li>9 responsibilities each with a measurable unit of performance</li><li>Reporting line: HR Staff → Supervisor SDM → HR Manager</li><li>Qualifications, required skills, and training needs clearly defined</li><li>Scheduled review every 6 months</li></ul></div>
+    <div class="msec"><h4>SOP Flow (6 Steps)</h4><ul><li>Team formation → Job inventory → Data collection (interview, observation, questionnaire) → Gap analysis → Draft JD → Approval chain up to Director</li></ul></div>
+  </div>
+</div></div>
+
+<div class="moverlay" id="m2" onclick="cm(event,'m2')"><div class="mbox">
+  <div class="mhead bn"><button class="mclose" onclick="document.getElementById('m2').classList.remove('open')">✕</button>
+  <div class="mtype">BPJS Admin · BNSP Certification Assessment</div><div class="mtitle">End-to-End BPJS Enrollment & Compliance</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>Deliverables</h4><div class="chips"><div class="chip">📋 Formulir 1 — Employer Reg.</div><div class="chip">👤 Formulir 1a — Employee Enrollment</div><div class="chip">💰 Formulir 2a — Contributions</div><div class="chip">📑 Administration SOP</div><div class="chip">💳 Digital BPJS Card</div></div></div>
+    <div class="msec"><h4>Programs Covered</h4><ul><li>JKK · JKM · JHT (employer 3.7% + employee 2%) · JP</li></ul></div>
+    <div class="msec"><h4>SOP Key Points</h4><ul><li>New employee enrollment within 1×24 hours of joining</li><li>Monthly contributions due by the 10th via Virtual Account</li><li>Claims via registered faskes and BPJSTK app</li><li>Legal basis: UU No. 24/2011 & UU No. 40/2004</li></ul></div>
+  </div>
+</div></div>
+
+<div class="moverlay" id="m3" onclick="cm(event,'m3')"><div class="mbox">
+  <div class="mhead bn"><button class="mclose" onclick="document.getElementById('m3').classList.remove('open')">✕</button>
+  <div class="mtype">Payroll Admin · BNSP Certification Assessment</div><div class="mtitle">Designing a Compliant Payroll System</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>Deliverables</h4><div class="chips"><div class="chip">📊 Salary Scale Structure</div><div class="chip">📋 Full Payroll Table (21 employees)</div><div class="chip">💳 Employee Payslip</div><div class="chip">📑 Payroll Process SOP (9 steps)</div></div></div>
+    <div class="msec"><h4>Salary Structure</h4><ul><li>6 levels from Operator to Director, aligned with PP No. 51/2023</li><li>Factors considered: tenure, performance, competency, and responsibility</li></ul></div>
+    <div class="msec"><h4>9-Step Payroll Process</h4><ul>
+      <li>Attendance collection via fingerprint/check clock</li>
+      <li>Attendance verification against company policy</li>
+      <li>Employee data validation (name, NIK, grade)</li>
+      <li>Salary input by grade, position, and attendance</li>
+      <li>PPh 21 verification by Tax Department</li>
+      <li>Finance review and approval</li>
+      <li>Director sign-off</li>
+      <li>Bank transfer disbursement</li>
+      <li>Payslip distribution to employees</li>
+    </ul></div>
+    <div class="msec"><h4>Compliance Focus</h4><ul>
+      <li>BPJS Kesehatan & Ketenagakerjaan deductions applied per regulation</li>
+      <li>PPh 21 calculated on gross salary components</li>
+      <li>100% payroll accuracy — zero error standard</li>
+    </ul></div>
+  </div>
+</div></div>
+
+<div class="moverlay" id="m4" onclick="cm(event,'m4')"><div class="mbox">
+  <div class="mhead bn"><button class="mclose" onclick="document.getElementById('m4').classList.remove('open')">✕</button>
+  <div class="mtype">HR Policy · BNSP Certification Assessment</div><div class="mtitle">Drafting the Company Employment Regulation</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>Overview</h4><p>Drafted a complete Peraturan Perusahaan — 7 chapters, 15 articles — ratified by the Director on 24 March 2025.</p></div>
+    <div class="msec"><h4>What It Covers</h4><ul>
+      <li><strong>Employment Relations</strong> — PKWT/PKWTT, probation (max 3 months), recruitment</li>
+      <li><strong>Employee Rights & Obligations</strong> — salary entitlements, BPJS, legal protection</li>
+      <li><strong>Compensation & Welfare</strong> — salary components, THR (1 month), interest-free loans (up to 2× salary)</li>
+      <li><strong>Working Hours & Leave</strong> — Mon–Fri schedule, 12 days annual leave, 3 months maternity leave</li>
+      <li><strong>Discipline & Termination</strong> — warning letters, PHK causes, retirement at age 55</li>
+    </ul></div>
+  </div>
+</div></div>
+
+<div class="moverlay" id="m5" onclick="cm(event,'m5')"><div class="mbox">
+  <div class="mhead ga"><button class="mclose" onclick="document.getElementById('m5').classList.remove('open')">✕</button>
+  <div class="mtype">GA Performance · QPGA Certification Assessment</div><div class="mtitle">KPI Design & Company GA Audit</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>Context</h4><p>Developed as part of the QPGA (Qualified Professional in General Affair) certification practical assessment, using a simulated company environment to demonstrate GA competency.</p></div>
+    <div class="msec"><h4>KPI Areas Designed</h4><ul>
+      <li>Facility Management — meeting room readiness (target 95%)</li>
+      <li>Maintenance — AC functionality (target 98%)</li>
+      <li>Complaint Response — avg. resolution ≤2 hours (target 90%)</li>
+      <li>Permit Completeness — 100%</li>
+      <li>Asset Inventory Accuracy — 100%</li>
+      <li>Guest Satisfaction — score ≥4.5/5</li>
+    </ul></div>
+    <div class="msec"><h4>Audit Recommendations</h4><ul>
+      <li>Written SOPs for all key GA processes</li>
+      <li>Digital calendar with auto-reminders for permit renewals</li>
+      <li>Digitized asset registry with proper coding</li>
+      <li>Preventive maintenance schedule</li>
+      <li>Quarterly internal satisfaction survey via Google Form</li>
+    </ul></div>
+  </div>
+</div></div>
+
+<div class="moverlay" id="m6" onclick="cm(event,'m6')"><div class="mbox">
+  <div class="mhead nv"><button class="mclose" onclick="document.getElementById('m6').classList.remove('open')">✕</button>
+  <div class="mtype">Workforce Analysis</div><div class="mtitle">Gen Z and the Shifting HR Landscape in Indonesia</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>5 Key Challenges</h4><ul><li>Talent Retention · Digital Adaptation · Mental Wellness · Hybrid Work · DEI & Ethics</li></ul></div>
+    <div class="msec"><h4>Case Study</h4><p>Analyzed GoTo's post-merger 2021 turnover wave as a real-world example of what happens when companies fail to meet Gen Z's expectations on flexibility and growth.</p></div>
+  </div>
+</div></div>
+
+<div class="moverlay" id="m7" onclick="cm(event,'m7')"><div class="mbox">
+  <div class="mhead nv"><button class="mclose" onclick="document.getElementById('m7').classList.remove('open')">✕</button>
+  <div class="mtype">Retention Program Design</div><div class="mtitle">A 6-Month Retention Program for Gen Z Employees</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>9 Program Pillars</h4><ul><li>Flexible Work · Career Development · Mental & Physical Wellness · Transparency & Communication · Recognition & Rewards · DEI · Tech Tools · Employee Engagement · Financial Wellness</li></ul></div>
+    <div class="msec"><h4>How Success Is Measured</h4><ul><li>Retention rate before and after program · Employee satisfaction surveys · Performance evaluations and manager feedback</li></ul></div>
+  </div>
+</div></div>
+
+<div class="moverlay" id="m8" onclick="cm(event,'m8')"><div class="mbox">
+  <div class="mhead nv"><button class="mclose" onclick="document.getElementById('m8').classList.remove('open')">✕</button>
+  <div class="mtype">Job Description Design</div><div class="mtitle">C&B Staff Role for a Fintech Company</div></div>
+  <div class="mbody">
+    <div class="msec"><h4>4 Core Responsibilities</h4><ul><li>Digital payroll (HRIS, BPJS, PPh 21/26)</li><li>Compensation benchmarking vs. fintech peers</li><li>Regulatory compliance (POJK No. 13/2022)</li><li>Creative welfare programs</li></ul></div>
+    <div class="msec"><h4>KPIs</h4><ul><li>100% payroll accuracy with zero complaints · BPJS and tax submissions by 10th each month · 10% wellness satisfaction improvement per quarter</li></ul></div>
+  </div>
+</div></div>
+
+<script>
+function openModal(id){document.getElementById(id).classList.add('open');}
+function cm(e,id){if(e.target===document.getElementById(id))document.getElementById(id).classList.remove('open');}
+</script>
+</body>
+</html>
